@@ -84,13 +84,13 @@ export default function Navbar({session}:{session:Session| null}) {
               {session?.user? ( 
               <Button
                 type="button"
-                className="w-full text-[#ff3811] border border-[#ff3811] py-2 rounded hover:bg-[#ff3811] hover:text-white transition"
+                className="w-full text-[#ff3811] border border-[#ff3811] py-2 px-4 rounded hover:bg-[#ff3811] hover:text-white transition"
                 onClick={()=>signOut({ callbackUrl: '/sign-in' })}
               >
                 Logout
               </Button>
                  ):( 
-              <Link href='/sign-in'  className="w-full text-[#ff3811] border border-[#ff3811] py-2 rounded hover:bg-[#ff3811] hover:text-white transition">Login</Link>
+              <Link href='/sign-in'  className="w-full text-[#ff3811] border border-[#ff3811] py-2 px-4 rounded hover:bg-[#ff3811] hover:text-white transition">Login</Link>
                 )}
             </li>
           </ul>

@@ -11,7 +11,7 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="w-10/12 mx-auto text-gray-300 py-12 px-6">
+    <footer className="w-10/12 mx-auto text-gray-300 py-12 px-3">
       {/* Top Grid */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
         
@@ -22,8 +22,7 @@ const Footer = () => {
             <h2 className="text-xl font-bold text-white">Car Doctor</h2>
           </div>
           <p className="text-sm leading-relaxed">
-            Full-stack web developer passionate about building modern web apps.  
-            Turning ideas into scalable solutions 🚀.
+           Car Doctor is a modern car service company providing fast, reliable, and professional vehicle maintenance solutions.
           </p>
         </div>
 

@@ -1,5 +1,8 @@
 # Car Doctor Pro
 
+Live Link: https://my-app-one-rho-50.vercel.app/
+
+
 A full-stack **Car Service Management Platform** built with **Next.js (App Router)** for the frontend, **Node.js + Express** for the backend, and **MongoDB** as the database. This project includes authentication using **NextAuth**, dynamic routing, middleware, and advanced features for service management.
 
 ---
@@ -61,3 +64,19 @@ car-doctor-pro/
 │  └─ index.js
 ├─ .env                   # Environment variables
 └─ README.md
+
+
+
+
+git clone https://github.com/mdnur3330/car-doctor-pro.git
+cd car-doctor-pro
+
+
+npm install
+
+NEXTAUTH_SECRET=your_nextauth_secret
+NEXTAUTH_URL=http://localhost:3000
+GOOGLE_CLIENT_ID=xxxx
+GOOGLE_CLIENT_SECRET=xxxx
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+

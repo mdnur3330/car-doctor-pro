@@ -14,18 +14,19 @@ interface Order {
 }
 
 const orders: Order[] = [
-  { id: 101, customer: "John Doe", date: "2025-08-20", amount: 250, status: "completed", action: "View" },
-  { id: 102, customer: "Jane Smith", date: "2025-08-22", amount: 120, status: "pending", action: "Delete" },
-  { id: 103, customer: "Michael Brown", date: "2025-08-24", amount: 450, status: "completed", action: "View" },
-  { id: 104, customer: "Emily Davis", date: "2025-08-25", amount: 300, status: "canceled", action: "Delete" },
+  { id: 101, customer: "Rakib", date: "2025-08-20", amount: 250, status: "completed", action: "View" },
+  { id: 102, customer: "Asif", date: "2025-08-22", amount: 120, status: "pending", action: "Delete" },
+  { id: 103, customer: "Musfiq", date: "2025-08-24", amount: 450, status: "completed", action: "View" },
+  { id: 104, customer: "Rayhan", date: "2025-08-25", amount: 300, status: "canceled", action: "Delete" },
 ];
 
 export default function OrdersPage() {
   return (
-    <div className="p-6 bg-gray-100 min-h-screen">
-      <Link href="/dashboard" className="text-2xl font-bold mb-6">Orders</Link>
+    <div className="p-4 sm:p-6 bg-gray-100 min-h-screen">
+      <h1 className="text-2xl font-bold mb-6 text-gray-800">Orders</h1>
 
-      <div className="overflow-x-auto">
+      {/* Desktop Table */}
+      <div className="hidden md:block overflow-x-auto">
         <table className="min-w-full bg-white border border-gray-200 shadow-md rounded-lg">
           <thead className="bg-gray-200 text-gray-700">
             <tr>
@@ -74,6 +75,53 @@ export default function OrdersPage() {
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Mobile Cards */}
+      <div className="space-y-4 md:hidden">
+        {orders.map((order) => (
+          <div
+            key={order.id}
+            className="bg-white shadow-md rounded-lg p-4 border border-gray-200"
+          >
+            <div className="flex justify-between items-center mb-2">
+              <h2 className="font-bold text-gray-800">Order #{order.id}</h2>
+              <span
+                className={`px-2 py-1 rounded-full text-xs font-medium 
+                  ${
+                    order.status === "completed"
+                      ? "bg-green-100 text-green-700"
+                      : order.status === "pending"
+                      ? "bg-yellow-100 text-yellow-700"
+                      : "bg-red-100 text-red-700"
+                  }`}
+              >
+                {order.status}
+              </span>
+            </div>
+            <p className="text-sm text-gray-600">
+              <span className="font-medium">Customer:</span> {order.customer}
+            </p>
+            <p className="text-sm text-gray-600">
+              <span className="font-medium">Date:</span> {order.date}
+            </p>
+            <p className="text-sm text-gray-600 mb-3">
+              <span className="font-medium">Amount:</span> ${order.amount}
+            </p>
+            <div className="flex gap-2">
+              {order.action === "View" && (
+                <button className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md text-sm">
+                  <FaEye /> {order.action}
+                </button>
+              )}
+              {order.action === "Delete" && (
+                <button className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-md text-sm">
+                  <FaTrash /> {order.action}
+                </button>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
